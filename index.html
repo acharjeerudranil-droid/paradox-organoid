@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARADOX · Organoid Recovery Analyzer</title>
+  <meta name="description" content="See if a mini-brain is really healing: AI-style image analysis, a 3D organoid model and drug ranking." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== top navigation ===== -->
+  <nav class="nav">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="7" fill="url(#lg)"/>
+        <path d="M20 13V4M26 17l8-5M26 24l8 5M20 27v9M14 24l-8 5M14 17l-8-5" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="4" r="2" fill="#67e8f9"/><circle cx="34" cy="12" r="2" fill="#67e8f9"/><circle cx="34" cy="29" r="2" fill="#34d399"/>
+        <circle cx="20" cy="36" r="2" fill="#34d399"/><circle cx="6" cy="29" r="2" fill="#a78bfa"/><circle cx="6" cy="12" r="2" fill="#a78bfa"/>
+      </svg>
+      <span>PARADOX<small>Organoid Recovery Analyzer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#video">Watch</a>
+      <a href="#how">How it works</a>
+      <a href="#idea">Our idea</a>
+      <a href="#team">Team</a>
+    </div>
+    <a class="btn btn-small" href="login.html">Log in</a>
+    <a class="btn btn-primary btn-small" href="login.html#signup">Get started</a>
+  </nav>
+
+  <!-- ===== hero ===== -->
+  <header class="section hero">
+    <div>
+      <span class="tag"><span class="live-dot"></span> AI + Biology + Tech · TechXpress Hackathon</span>
+      <h1>Is the mini-brain <span class="grad-text">really healing?</span></h1>
+      <p class="hero-sub">Upload a microscope image of a brain organoid. We find every neuron, spot the damaged ones, build a 3D model and show which drug helps it recover best.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="login.html#signup">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Start analysing
+        </a>
+        <a class="btn" href="#video">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the 30-second video
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="5">0</b><span>disease patterns</span></div>
+        <div><b data-count="6">0</b><span>brain-activity signals</span></div>
+        <div><b>3D</b><span>organoid model</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stage">
+        <canvas id="heroBrain" aria-label="Interactive 3D brain made of glowing neurons. Drag to rotate."></canvas>
+        <div class="overlay" id="heroOverlay"></div>
+      </div>
+      <div class="float-card a"><b>Neurons talking</b>sparks = signals</div>
+      <div class="float-card b"><b>Drag me</b>it's fully 3D</div>
+      <span class="drag-hint">Drag to rotate the brain</span>
+    </div>
+  </header>
+
+  <!-- ===== video ===== -->
+  <section class="section" id="video">
+    <div class="section-head reveal">
+      <span class="tag">Explainer</span>
+      <h2>Our idea in 30 seconds</h2>
+      <p>From stem cells to the best drug. Press play, or jump to a chapter.</p>
+    </div>
+    <div class="glass player reveal" id="player">
+      <div class="player-screen">
+        <canvas aria-label="Animated explainer video"></canvas>
+        <div class="player-caption"></div>
+        <button class="player-big-play" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button>
+      </div>
+      <div class="player-bar">
+        <button class="icon-btn" data-play aria-label="Play">▶</button>
+        <div class="player-progress" role="slider" aria-label="Video position"><i></i></div>
+        <span class="player-time">0:00 / 0:33</span>
+      </div>
+      <div class="chapters"></div>
+    </div>
+  </section>
+
+  <!-- ===== how it works ===== -->
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <span class="tag">How it works</span>
+      <h2>Four simple steps</h2>
+      <p>The same steps for every organoid, so results are fair and easy to compare.</p>
+    </div>
+    <div class="steps">
+      <div class="glass step reveal"><span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+        <h3>Upload</h3><p>Add a microscope image of the organoid. No image? Use our samples.</p></div>
+      <div class="glass step reveal"><span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div>
+        <h3>Find neurons</h3><p>Every neuron is measured. Damaged ones are marked in red.</p></div>
+      <div class="glass step reveal"><span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
+        <h3>See it in 3D</h3><p>Explore a 3D model of the mini-brain and tap each part to learn what it is.</p></div>
+      <div class="glass step reveal"><span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Rank drugs</h3><p>Compare treated organoids with the untreated one and find the best drug.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== the idea: structure vs function ===== -->
+  <section class="section" id="idea">
+    <div class="section-head reveal">
+      <span class="tag">Our big idea</span>
+      <h2>Looking healthy is not the same as working healthy</h2>
+      <p>A neuron can look fine under the microscope but still not send signals. So we check both: how the organoid <b>looks</b> and how it <b>works</b>.</p>
+    </div>
+    <div class="versus">
+      <div class="glass reveal">
+        <span class="pill blue">Structure</span>
+        <h3>How it looks</h3>
+        <p class="muted">From microscope images: how many neurons, and how many are broken, shrunk or swollen.</p>
+        <canvas id="structCanvas" aria-label="Animated microscope view"></canvas>
+      </div>
+      <div class="glass reveal">
+        <span class="pill amber">Function</span>
+        <h3>How it works</h3>
+        <p class="muted">From an MEA chip: how often neurons fire, in bursts, and together in sync.</p>
+        <canvas id="funcCanvas" aria-label="Animated brain activity signal"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== who it's for ===== -->
+  <section class="section" id="roles">
+    <div class="section-head reveal">
+      <span class="tag">Who it's for</span>
+      <h2>One project, four kinds of users</h2>
+      <p>Everyone works on the same organoids. Each role just sees its own focus first.</p>
+    </div>
+    <div class="cards-4">
+      <div class="glass role-tile reveal"><svg viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 0-5 5c-2 .5-3 2-3 4s1.3 3.4 3 3.8V19a2 2 0 0 0 2 2h1v-5M12 3a5 5 0 0 1 5 5c2 .5 3 2 3 4s-1.3 3.4-3 3.8V19a2 2 0 0 1-2 2h-1v-5M12 3v18"/></svg>
+        <h3>Neuroscientist</h3><p>Measures neurons and checks the 3D structure.</p></div>
+      <div class="glass role-tile reveal"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></svg>
+        <h3>Drug scientist</h3><p>Tests many drugs and picks the best one.</p></div>
+      <div class="glass role-tile reveal"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3zM12 10v4M12 17.2v.3"/></svg>
+        <h3>Toxicologist</h3><p>Checks that a drug does not harm brain cells.</p></div>
+      <div class="glass role-tile reveal"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        <h3>Student / small lab</h3><p>Learns step by step with simple explanations.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== team ===== -->
+  <section class="section" id="team">
+    <div class="section-head reveal">
+      <span class="tag">Team PARADOX</span>
+      <h2>Two coders, three pharmacy students</h2>
+      <p>First-year students at Siksha 'O' Anusandhan, mixing computer science and pharmacy.</p>
+    </div>
+    <div class="team">
+      <div class="glass member pharma reveal"><div class="av">OP</div><h3>Om Prakash Sahoo</h3><p>Team leader · B.Pharma<br>Problem &amp; research</p></div>
+      <div class="glass member pharma reveal"><div class="av">JS</div><h3>Jyoti Pragyna Saraf</h3><p>B.Pharma<br>Organoid biology</p></div>
+      <div class="glass member pharma reveal"><div class="av">MC</div><h3>Mayank Chakraborty</h3><p>B.Pharma<br>Drugs &amp; MEA testing</p></div>
+      <div class="glass member reveal"><div class="av">RA</div><h3>Rudranil Acharjee</h3><p>CSE<br>Image analysis &amp; scoring</p></div>
+      <div class="glass member reveal"><div class="av">RS</div><h3>Ryan Sahoo</h3><p>CSE<br>Website &amp; 3D model</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="glass glow-border cta reveal">
+      <h2>Try it with a sample organoid</h2>
+      <p class="muted">No real data needed: the demo account and sample images are ready.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="login.html#signup">Create an account</a>
+        <a class="btn" href="login.html">Use the demo account</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Team PARADOX · Siksha 'O' Anusandhan · TechXpress Hackathon</span>
+    <span>Prototype for research learning. Not a medical tool.</span>
+  </footer>
+
+  <script src="js/bg.js"></script>
+  <script src="js/viewer3d.js"></script>
+  <script src="js/models3d.js"></script>
+  <script src="js/explainer.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · PARADOX</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="7" fill="url(#lg)"/>
+        <path d="M20 13V4M26 17l8-5M26 24l8 5M20 27v9M14 24l-8 5M14 17l-8-5" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="hide-sm">PARADOX<small>Organoid Recovery Analyzer</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="btn btn-small btn-primary" id="demoBtn" title="Plays the whole project automatically, step by step">
+      <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span class="hide-sm">Play guided demo</span>
+    </button>
+    <div class="role-wrap">
+      <button class="user-chip user-btn" id="roleMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="roleMenu" title="Change your role">
+        <div class="avatar" id="avatar">?</div>
+        <div class="user-meta"><b id="userName">User</b><span id="userRole">Role</span></div>
+        <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="role-menu glass hidden" id="roleMenu" role="menu" aria-label="Choose your role">
+        <p class="role-menu-head">Your role <span class="dim">· same project, different focus</span></p>
+        <div id="roleOptions"></div>
+      </div>
+    </div>
+    <button class="btn btn-small" id="logoutBtn">Log out</button>
+  </header>
+
+  <div class="layout">
+    <!-- ================= SIDEBAR ================= -->
+    <nav class="sidebar" aria-label="Sections">
+      <button class="nav-btn active" data-view="welcome"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Welcome</button>
+      <button class="nav-btn" data-view="analyze"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Analyze <span class="badge hidden" id="badgeAnalyze">done</span></button>
+      <button class="nav-btn" data-view="drugs"><svg viewBox="0 0 24 24"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="m7 10 7 7"/></svg>Drug Lab <span class="badge hidden" id="badgeDrugs">done</span></button>
+      <button class="nav-btn" data-view="report"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Report</button>
+      <button class="nav-btn" data-view="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</button>
+      <button class="nav-btn" data-view="learn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Learn</button>
+      <div class="side-foot">
+        <label class="check"><input type="checkbox" id="explainToggle" /> Explain mode</label>
+        <p style="margin-top:8px">Team PARADOX · TechXpress</p>
+      </div>
+    </nav>
+
+    <main class="content">
+      <!-- ================= WELCOME ================= -->
+      <section class="view" id="view-welcome">
+        <div class="stack">
+          <div class="glass glow-border welcome-hero">
+            <div>
+              <span class="tag"><span class="live-dot"></span><span id="todayText">Today</span></span>
+              <h1 id="welcomeTitle">Welcome!</h1>
+              <p class="muted" id="welcomeRole"></p>
+              <ul class="focus-list" id="focusList"></ul>
+              <div class="actions">
+                <button class="btn btn-primary" data-go="analyze">Start an analysis</button>
+                <button class="btn" id="demoBtn2">Play guided demo</button>
+                <button class="btn" id="changeRoleBtn" type="button">Change role</button>
+              </div>
+            </div>
+            <div class="stage"><canvas id="welcomeBrain" aria-label="Spinning 3D brain"></canvas></div>
+          </div>
+
+          <div class="quick" id="quickCards">
+            <button class="glass quick-card" data-go="analyze" data-star="analyze"><span class="n">STEP 1</span><h3>Analyse an organoid</h3><p>Upload an image or pick a sample. See damaged neurons in 2D and 3D.</p></button>
+            <button class="glass quick-card" data-go="drugs" data-star="drugs"><span class="n">STEP 2</span><h3>Compare drugs</h3><p>Add treated organoids and MEA numbers. Find the drug that heals best.</p></button>
+            <button class="glass quick-card" data-go="learn" data-star="learn"><span class="n">HELP</span><h3>Learn the words</h3><p>Simple meanings of organoid, MEA, firing rate, synchrony and more.</p></button>
+          </div>
+
+          <div class="mini-stats">
+            <div class="glass"><b id="statSaved">0</b><span>analyses saved</span></div>
+            <div class="glass"><b id="statLast">—</b><span>last result</span></div>
+            <div class="glass"><b id="statRole">—</b><span>your role</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ANALYZE ================= -->
+      <section class="view hidden" id="view-analyze">
+        <div class="view-head">
+          <h1>Analyse an organoid</h1>
+          <p>Upload a microscope picture. We find each neuron, check if it is damaged, and build a 3D model.</p>
+        </div>
+        <div class="stack">
+          <div class="glass panel" id="uploadPanel">
+            <div class="upload-grid">
+              <div>
+                <h2>1. Choose a picture</h2>
+                <div class="dropzone" id="dropzone">
+                  <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" aria-label="Choose image" />
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                  <p><b>Drop a picture here</b> or click to choose</p>
+                  <p class="dim small" id="dropHint">PNG or JPG microscope image</p>
+                  <img id="previewThumb" class="preview-thumb hidden" alt="Selected picture" />
+                </div>
+                <p class="muted small" style="margin-top:14px">No picture? Try a sample:</p>
+                <div class="chips" id="sampleChips"></div>
+                <p class="explain">Sample pictures are made by our code. They look like real fluorescent microscope images, where cell centres (nuclei) glow.</p>
+              </div>
+              <div>
+                <h2>2. Name it</h2>
+                <label for="sampleId">Sample name</label>
+                <input type="text" id="sampleId" placeholder="e.g. Organoid day 30" />
+                <details class="adv">
+                  <summary>Advanced settings</summary>
+                  <label for="imageType">Picture type</label>
+                  <select id="imageType">
+                    <option value="auto">Find out automatically</option>
+                    <option value="fluorescence">Glowing cells on black</option>
+                    <option value="brightfield">Dark cells on white</option>
+                  </select>
+                  <label for="sensitivity">How strict to be</label>
+                  <div class="range-row"><input type="range" id="sensitivity" min="1" max="10" value="5" /><b id="sensVal">5</b></div>
+                  <label for="umPerPx">Size of one pixel in µm (optional)</label>
+                  <input type="number" id="umPerPx" min="0" step="0.01" placeholder="e.g. 0.65" />
+                </details>
+                <div class="run-row">
+                  <button class="btn btn-primary" id="runBtn" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Run analysis
+                  </button>
+                  <span class="muted small" id="runStatus">Pick a picture first.</span>
+                </div>
+                <div class="progress-steps hidden" id="progressSteps"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- results -->
+          <div id="results" class="stack hidden">
+            <div id="roleAlert"></div>
+            <div class="score-row" id="scoreRow"></div>
+
+            <div class="glass panel" id="viewerPanel">
+              <div class="panel-head">
+                <h2>Look inside the organoid</h2>
+                <div class="seg" role="group" aria-label="View">
+                  <button class="active" data-mode="3d">3D model</button>
+                  <button data-mode="2d">2D picture</button>
+                </div>
+              </div>
+              <div class="viewer-wrap" id="mode3d">
+                <div class="viewer-main">
+                  <div class="stage3d" id="stage3d">
+                    <canvas id="canvas3d" aria-label="3D organoid model. Drag to rotate, scroll to zoom."></canvas>
+                    <div class="overlay" id="overlay3d"></div>
+                    <span class="drug-tag pill green hidden" id="drugTag"></span>
+                    <div class="tools">
+                      <button class="icon-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+                      <button class="icon-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+                      <button class="icon-btn" id="spinBtn" aria-label="Pause spinning" title="Spin on/off">⟳</button>
+                      <button class="icon-btn" id="resetView" aria-label="Reset view" title="Reset view">⌂</button>
+                    </div>
+                    <span class="model-note">Drag to turn · scroll to zoom · tap a number</span>
+                  </div>
+                  <div class="layer-toggles" id="layerToggles"></div>
+                  <p class="explain">This 3D model is built from the numbers we measured in your 2D picture (how many neurons, how many damaged, clumps, size). A true 3D scan would need pictures at many depths.</p>
+                </div>
+                <div class="parts">
+                  <h3>Parts of the organoid</h3>
+                  <div class="part-list" id="partList"></div>
+                  <button class="btn btn-small btn-block" id="tourBtn" style="margin-top:12px">▶ Explore all parts</button>
+                  <div class="part-card" id="partCard"><h4>Tap a number</h4><p>Click any numbered circle on the model, or a part in this list, to learn what it is.</p></div>
+                </div>
+              </div>
+              <div class="hidden" id="mode2d">
+                <div class="canvas2d"><canvas id="canvas2d"></canvas></div>
+                <div class="legend" id="legend2d"></div>
+                <p class="muted small" style="margin-top:8px"><b>Fix mistakes:</b> click any circled cell to switch it between healthy and damaged.
+                  <button class="btn-link" id="resetEdits">Undo all</button> <span id="editCount"></span></p>
+              </div>
+            </div>
+
+            <div class="two">
+              <div class="glass panel">
+                <h2>What we found</h2>
+                <ul class="found-list" id="foundList"></ul>
+                <h3>Types of damage</h3>
+                <div id="damageBars"></div>
+                <p class="explain">Broken = the cell's centre split into pieces. Shrinking = the cell is getting small and very bright before it dies. Swollen = the cell blew up in size. Odd shape = stretched out of shape.</p>
+              </div>
+              <div class="glass panel">
+                <h2>Disease guess</h2>
+                <div id="guessBox"></div>
+              </div>
+            </div>
+
+            <div class="glass panel hidden" id="cellTablePanel">
+              <h2>Cell measurements</h2>
+              <p class="muted small">The 12 largest cells. Download the CSV for all of them.</p>
+              <div class="scroll"><table class="rank" id="cellTable"></table></div>
+            </div>
+
+            <div class="actions no-print">
+              <button class="btn" id="csvBtn">Download cell data (CSV)</button>
+              <button class="btn" id="saveBtn">Save to history</button>
+              <button class="btn btn-primary" data-go="drugs">Next: test drugs →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DRUG LAB ================= -->
+      <section class="view hidden" id="view-drugs">
+        <div class="view-head">
+          <h1>Drug Lab</h1>
+          <p>Add a picture of the organoid after each drug. We compare it with the untreated organoid. MEA numbers tell us if the neurons also <b>work</b> better.</p>
+        </div>
+        <div class="stack">
+          <div class="glass panel">
+            <h2>Before treatment (baseline)</h2>
+            <div id="baselineBox" class="baseline-box" style="margin-top:12px"></div>
+            <h3>Brain activity before treatment (MEA) <span class="dim small">optional</span></h3>
+            <div class="mea-grid" id="baseMea"></div>
+            <p class="explain">MEA = microelectrode array: a chip with tiny electrodes under the organoid. It listens to the neurons' electrical signals. Hover the ⓘ icons to see what each number means.</p>
+          </div>
+
+          <div class="glass panel">
+            <div class="panel-head"><h2>Drugs tested</h2></div>
+            <div class="drug-list" id="drugList"></div>
+            <div class="actions">
+              <button class="btn btn-small" id="addDrugBtn">+ Add drug</button>
+              <button class="btn btn-small" id="demoPanelBtn">Load 4 sample drugs</button>
+              <span style="flex:1"></span>
+              <button class="btn btn-primary" id="compareBtn">Compare drugs</button>
+            </div>
+            <p class="muted small" id="drugStatus" style="margin-top:10px"></p>
+          </div>
+
+          <div id="drugResults" class="stack hidden">
+            <div class="glass glow-border winner" id="winner"></div>
+            <div class="glass panel">
+              <div class="panel-head"><h2>Recovery scores</h2><button class="btn btn-small" id="see3dBtn">See best drug in 3D</button></div>
+              <div class="chart-box" id="drugChart"></div>
+              <p class="explain">Each drug gets 3 bars: shape (from pictures), activity (from MEA) and overall (the average). The red dashed line is the pass mark: a drug must cross it to count as helping.</p>
+            </div>
+            <div class="glass panel">
+              <h2>Activity fingerprint</h2>
+              <p class="muted small">How much each MEA number changed after the drug. Green = better, red = worse.</p>
+              <div class="scroll" style="margin-top:12px"><table class="rank heat" id="heatTable"></table></div>
+            </div>
+            <div class="glass panel">
+              <h2>Ranking</h2>
+              <div class="scroll"><table class="rank" id="rankTable"></table></div>
+              <h3>Summary</h3>
+              <p id="drugSummary"></p>
+              <div class="actions no-print">
+                <button class="btn btn-small" id="drugCsvBtn">Download ranking (CSV)</button>
+                <button class="btn btn-small btn-primary" data-go="report">See full report →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REPORT ================= -->
+      <section class="view hidden" id="view-report">
+        <div class="view-head"><h1>Report</h1><p>Everything on one page. Print it or save it as a PDF.</p></div>
+        <div class="glass panel report-sheet" id="reportSheet"></div>
+        <div class="actions no-print"><button class="btn btn-primary" id="printBtn">Print / save as PDF</button></div>
+      </section>
+
+      <!-- ================= HISTORY ================= -->
+      <section class="view hidden" id="view-history">
+        <div class="view-head"><h1>History</h1><p>Analyses you saved on this device.</p></div>
+        <div class="glass panel" id="historyBox"></div>
+      </section>
+
+      <!-- ================= LEARN ================= -->
+      <section class="view hidden" id="view-learn">
+        <div class="view-head"><h1>Learn the words</h1><p>Every science word used on this site, explained simply.</p></div>
+        <input type="text" class="search" id="learnSearch" placeholder="Search a word, e.g. synchrony" aria-label="Search glossary" />
+        <div class="glossary" id="glossary"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/bg.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/sampleImages.js"></script>
+  <script src="js/imageAnalysis.js"></script>
+  <script src="js/phenotype.js"></script>
+  <script src="js/drugs.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/viewer3d.js"></script>
+  <script src="js/models3d.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/tour.js"></script>
+</body>
+</html>

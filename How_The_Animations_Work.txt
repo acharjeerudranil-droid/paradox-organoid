@@ -1,0 +1,169 @@
+=====================================================================
+  HOW THE ANIMATIONS WORK  (simple version, for Team PARADOX)
+=====================================================================
+
+The big idea behind EVERY animation on our website:
+
+    An animation is just many still pictures shown very fast.
+    The browser calls our "draw" function about 60 times per second
+    using:  requestAnimationFrame(draw)
+    Each time, we move things a tiny bit and draw them again.
+    Our eyes see smooth movement.
+
+No animation library and no API is used. Everything is our own code.
+There are only 2 tools:
+    1) <canvas>  = a blank drawing board we paint on with JavaScript
+    2) CSS       = the style file; it can also animate buttons and cards
+
+
+---------------------------------------------------------------------
+1. THE MOVING NETWORK IN THE BACKGROUND            (file: js/bg.js)
+---------------------------------------------------------------------
+- We create about 60-90 dots with a random position and speed.
+- Every frame:  x = x + speedX   and   y = y + speedY
+- If a dot reaches the edge of the screen, its speed flips (it bounces).
+- For every pair of dots that are close (less than 140 pixels apart),
+  we draw a faint line. Closer dots = brighter line.
+- Result: it looks like a living network of neurons.
+
+
+---------------------------------------------------------------------
+2. THE 3D BRAIN AND 3D ORGANOID                (file: js/viewer3d.js)
+---------------------------------------------------------------------
+The screen is flat (2D), so how do we show 3D?
+
+STEP A - Every cell is a point with 3 numbers: x, y, z
+         (z = how near or far it is from you)
+         The points are made in js/models3d.js:
+           * Brain: points on two "squashed balls" (the two halves)
+             with a wavy pattern for the folds, plus a small ball
+             for the cerebellum and a tube for the brain stem.
+           * Organoid: points inside a ball. How many are red
+             (damaged) comes from OUR IMAGE ANALYSIS numbers.
+
+STEP B - Turning the model (rotation)
+         We use school maths: sin and cos.
+             newX =  x * cos(angle) + z * sin(angle)
+             newZ = -x * sin(angle) + z * cos(angle)
+         When you drag the mouse, "angle" changes, so the model turns.
+         Auto-spin = we add a tiny bit to the angle every frame.
+
+STEP C - Perspective (far things look smaller)
+             size = 3.2 / (3.2 - z)
+         A near point (big z) gets a bigger size, a far point smaller.
+
+STEP D - Painter's method
+         We sort the points from far to near and draw far ones first.
+         Near points are drawn on top, just like a painter paints the
+         background first.
+
+STEP E - The glow
+         We draw ONE small picture of a soft glowing circle
+         (white centre, coloured edge, fading out) and stamp it
+         at every point. "lighter" blending makes overlapping glows
+         add up, like real light. That's why it looks fluorescent.
+
+STEP F - The sparks (neurons "talking")
+         We pick a random connection line, then move a small bright
+         dot from one end to the other over about half a second.
+         When it arrives, that neuron flashes white.
+         On the organoid, the MEA electrode under that neuron also
+         flashes - just like a real MEA chip picking up a signal.
+         Healthier organoid = more sparks per second.
+
+STEP G - Smooth "fly to" a part
+         When you click a numbered part, we don't jump - every frame
+         we move the angle 10% closer to the target angle.
+         That gives the smooth slow-down at the end.
+
+STEP H - Healing animation (Drug Lab -> "See best drug in 3D")
+         For damaged points, we change the colour from red to green.
+         For 1.4 seconds we draw the OLD colour fading out and the NEW
+         colour fading in at the same time (a "cross-fade").
+         Each cell starts 12 milliseconds after the previous one,
+         so the green spreads like a wave.
+
+
+---------------------------------------------------------------------
+3. THE 30-SECOND EXPLAINER "VIDEO"            (file: js/explainer.js)
+---------------------------------------------------------------------
+- It is NOT a video file. It is drawn live, frame by frame.
+- We keep a clock (seconds). Play = the clock runs. Pause = it stops.
+- The film has 5 chapters, each with a start and end time:
+     0-6 s stem cells | 6-12 s mini-brain | 12-18 s microscope + MEA
+     18-25 s AI check | 25-33 s best drug
+- Each chapter has its own draw function. It gets "t" = how far we are
+  in that chapter, from 0 to 1. Example: in the drug chapter, the
+  bar width = final width x t, so the bars grow.
+- Between chapters we draw a dark layer that fades in and out
+  (fade to black).
+- The progress bar width = clock / 33 seconds.
+
+
+---------------------------------------------------------------------
+4. SMALL CSS ANIMATIONS                          (file: css/style.css)
+---------------------------------------------------------------------
+CSS can animate without JavaScript, using two tools:
+
+ transition:  "when this changes, change it slowly"
+     .btn:hover { transform: translateY(-2px); }
+     -> buttons lift up and glow when the mouse is over them.
+
+ @keyframes:  "a little film with steps"
+     @keyframes ring { from { scale 0.7, visible } to { scale 1.5, invisible } }
+     -> the pulsing rings around the 3D numbers.
+     Other keyframes we use: the green "live" dot (ping), the floating
+     cards on the home page (bob), the shiny gradient title (shine),
+     the spinning loader (spin), the winner's glowing trophy (glowPulse),
+     the sparks rising behind the winner (rise), the bars of the drug
+     chart growing (grow).
+
+
+---------------------------------------------------------------------
+5. SECTIONS SLIDING IN WHEN YOU SCROLL              (file: js/landing.js)
+---------------------------------------------------------------------
+- Each section starts invisible and 24 px lower (CSS class "reveal").
+- An IntersectionObserver tells us when a section comes onto the screen.
+- Then we add the class "show": opacity 1 and back to its place.
+- CSS "transition" makes that change smooth.
+
+
+---------------------------------------------------------------------
+6. NUMBERS COUNTING UP + THE HEALTH RING          (file: js/dashboard.js)
+---------------------------------------------------------------------
+- Count-up: for 0.9 seconds, every frame we show  final x progress.
+  The progress is "eased" (fast at the start, slow at the end).
+- Health ring: it's an SVG circle. We draw only part of its outline
+  using "stroke-dashoffset". Score 56 -> 56% of the circle is drawn.
+  A CSS transition makes the ring fill up smoothly.
+
+
+---------------------------------------------------------------------
+7. "RUN ANALYSIS" STEP LIST                       (file: js/dashboard.js)
+---------------------------------------------------------------------
+- The real analysis takes about 0.1 seconds (very fast!).
+- To show the steps, we tick each step with a short pause (0.3 s):
+  spinner -> green tick. It shows what the software is doing.
+
+
+---------------------------------------------------------------------
+8. THE GUIDED DEMO BUTTON                              (file: js/tour.js)
+---------------------------------------------------------------------
+- A list of 13 steps. Each step has a caption and an action
+  (open a page, pick a sample, run, open 3D, compare drugs ...).
+- We do step 1, wait a few seconds, then step 2, and so on.
+- The section being talked about gets a glowing outline (class "spot").
+- The Stop button sets stopped = true, and the waiting stops.
+
+
+---------------------------------------------------------------------
+QUICK SPEED FACTS (if a judge asks)
+---------------------------------------------------------------------
+- The 3D model runs at about 60 frames per second on a normal laptop.
+- About 850 glowing points + 800 connection lines on the organoid.
+- About 1,500 points on the home page brain.
+- Animations pause automatically when they are off screen or the tab
+  is hidden, to save battery.
+- People who turn on "reduce motion" in their computer settings get
+  a still version (accessibility).
+=====================================================================

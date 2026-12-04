@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in · PARADOX</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <!-- left: a living organoid -->
+    <section class="auth-side">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+          <circle cx="20" cy="20" r="7" fill="url(#lg)"/>
+          <path d="M20 13V4M26 17l8-5M26 24l8 5M20 27v9M14 24l-8 5M14 17l-8-5" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>PARADOX<small>Organoid Recovery Analyzer</small></span>
+      </a>
+      <h1>Welcome to the <span class="grad-text">mini-brain lab</span></h1>
+      <p>Sign up once, pick your role, and analyse organoids in 2D and 3D.</p>
+      <div class="stage">
+        <canvas id="loginBrain" aria-label="3D brain animation"></canvas>
+      </div>
+    </section>
+
+    <!-- right: the form -->
+    <section class="auth-main">
+      <div class="glass glow-border auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="login">Log in</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="signup">Sign up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <h2>Welcome back</h2>
+          <p class="muted">Log in with the email you signed up with.</p>
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@college.edu" required />
+          <label for="loginPassword">Password</label>
+          <div class="pw-field">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required />
+            <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+          </div>
+          <label class="check"><input type="checkbox" id="remember" /> Keep me logged in</label>
+          <p class="dim small" style="margin-top:10px">Your role is saved with your account. Change it any time from the dashboard (click your name at the top).</p>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+          <div class="divider"><span>or</span></div>
+          <button class="btn btn-block" type="button" id="demoBtn" aria-expanded="false" aria-controls="demoPanel">Try the demo account</button>
+          <div id="demoPanel" class="demo-panel hidden">
+            <p class="muted small">Pick the role you want to try. You can change it later from the dashboard.</p>
+            <div id="demoRoleGrid" class="role-grid" role="radiogroup" aria-label="Demo role"></div>
+            <div id="demoRoleInfo" class="role-info" aria-live="polite"></div>
+            <button class="btn btn-primary btn-block" type="button" id="demoGo" disabled style="margin-top:12px">Choose a role first</button>
+          </div>
+          <p class="switch-line">New here? <a href="#" data-goto="signup">Create an account</a></p>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden" novalidate>
+          <h2>Create your account</h2>
+          <p class="muted">Your role decides what your dashboard shows first.</p>
+          <div class="grid-2">
+            <div><label for="suName">Full name</label><input id="suName" type="text" autocomplete="name" placeholder="Your name" required /></div>
+            <div><label for="suInst">College / lab <span class="dim">(optional)</span></label><input id="suInst" type="text" autocomplete="organization" placeholder="College or lab" /></div>
+          </div>
+          <label for="suEmail">Email</label>
+          <input id="suEmail" type="email" autocomplete="email" placeholder="you@college.edu" required />
+          <fieldset class="roles">
+            <legend>Choose your role</legend>
+            <div id="roleGrid" class="role-grid" role="radiogroup" aria-label="Role"></div>
+          </fieldset>
+          <div id="roleInfo" class="role-info" aria-live="polite"></div>
+          <div class="grid-2">
+            <div>
+              <label for="suPassword">Password</label>
+              <div class="pw-field">
+                <input id="suPassword" type="password" autocomplete="new-password" placeholder="8+ characters" required />
+                <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+              </div>
+              <div class="strength"><span id="strengthBar"></span></div>
+              <small id="strengthText" class="dim">Use 8+ characters with a letter and a number.</small>
+            </div>
+            <div><label for="suConfirm">Confirm password</label><input id="suConfirm" type="password" autocomplete="new-password" placeholder="Type it again" required /></div>
+          </div>
+          <p class="form-error" id="signupError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          <p class="switch-line">Already have an account? <a href="#" data-goto="login">Log in</a></p>
+        </form>
+        <p class="switch-line small dim">Prototype: accounts are saved only in this browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/bg.js"></script>
+  <script src="js/viewer3d.js"></script>
+  <script src="js/models3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+    // the spinning brain on the left
+    const loginBrain = Viewer3D.create(document.getElementById("loginBrain"), { scale: 0.42, rotX: -0.2, spin: 0.25 });
+    loginBrain.setScene(Models3D.buildBrain(1100, 9));
+  </script>
+</body>
+</html>
